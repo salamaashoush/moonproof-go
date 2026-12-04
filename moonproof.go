@@ -1258,6 +1258,15 @@ func uniffiCheckChecksums() {
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_moonproof_ffi_checksum_func_flush_audit()
+		})
+		if checksum != 26083 {
+			// If this happens try cleaning and rebuilding your project
+			panic("moonproof: uniffi_moonproof_ffi_checksum_func_flush_audit: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_moonproof_ffi_checksum_func_flush_coverage()
 		})
 		if checksum != 20566 {
@@ -49211,6 +49220,16 @@ func ConnectSync(network *string, wallet *string) (*Chain, error) {
 	} else {
 		return FfiConverterChainINSTANCE.Lift(_uniffiRV), nil
 	}
+}
+
+// Flush accumulated privacy audit results to `dir` (or `MOONPROOF_AUDIT_OUT`
+// when `None`). No-op if neither is set.
+func FlushAudit(dir *string) error {
+	_, _uniffiErr := rustCallWithError[*TestkitError](FfiConverterTestkitError{}, func(_uniffiStatus *C.RustCallStatus) bool {
+		C.uniffi_moonproof_ffi_fn_func_flush_audit(FfiConverterOptionalStringINSTANCE.Lower(dir), _uniffiStatus)
+		return false
+	})
+	return _uniffiErr.AsError()
 }
 
 // Flush accumulated circuit coverage to `dir` (or `MOONPROOF_COVERAGE_OUT`

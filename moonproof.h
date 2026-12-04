@@ -4798,6 +4798,11 @@ uint64_t uniffi_moonproof_ffi_fn_func_connect_endpoint_sync(RustBuffer config, R
 uint64_t uniffi_moonproof_ffi_fn_func_connect_sync(RustBuffer network, RustBuffer wallet, RustCallStatus *out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_MOONPROOF_FFI_FN_FUNC_FLUSH_AUDIT
+#define UNIFFI_FFIDEF_UNIFFI_MOONPROOF_FFI_FN_FUNC_FLUSH_AUDIT
+void uniffi_moonproof_ffi_fn_func_flush_audit(RustBuffer dir, RustCallStatus *out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_MOONPROOF_FFI_FN_FUNC_FLUSH_COVERAGE
 #define UNIFFI_FFIDEF_UNIFFI_MOONPROOF_FFI_FN_FUNC_FLUSH_COVERAGE
 void uniffi_moonproof_ffi_fn_func_flush_coverage(RustBuffer dir, RustCallStatus *out_status
@@ -6140,6 +6145,12 @@ uint16_t uniffi_moonproof_ffi_checksum_func_connect_endpoint_sync(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_MOONPROOF_FFI_CHECKSUM_FUNC_CONNECT_SYNC
 #define UNIFFI_FFIDEF_UNIFFI_MOONPROOF_FFI_CHECKSUM_FUNC_CONNECT_SYNC
 uint16_t uniffi_moonproof_ffi_checksum_func_connect_sync(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_MOONPROOF_FFI_CHECKSUM_FUNC_FLUSH_AUDIT
+#define UNIFFI_FFIDEF_UNIFFI_MOONPROOF_FFI_CHECKSUM_FUNC_FLUSH_AUDIT
+uint16_t uniffi_moonproof_ffi_checksum_func_flush_audit(void
     
 );
 #endif
